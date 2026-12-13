@@ -34,9 +34,12 @@
       });
   }
 
-  function copyTon3Embed(url) {
+  function copyTon3Embed(url, title) {
+    var safeUrl = escapeHTML(url);
+    var safeTitle = escapeHTML(title || url);
     var scriptOpen = "<" + "script src=\"https://ton3card.tonpukusan.workers.dev/ton3card.js\">" + "<" + "/script>";
-    var divTag = "<div class=\"ton3-card\" data-url=\"" + url + "\"></div>";
+    var divTag = "<div class=\"ton3-card\" data-url=\"" + safeUrl + "\">" +
+      "<a href=\"" + safeUrl + "\">" + safeTitle + "</a></div>";
     var code = scriptOpen + "\n" + divTag;
     copyToClipboard(code);
   }
@@ -130,7 +133,7 @@
             '<div class="posthub-btn" data-posthub="' + postHubUrl + '" style="display:none;">' +
               '<a href="' + postHubUrl + '" target="_blank">投稿ハブで開く</a>' +
             '</div>' +
-            '<div class="blog-embed-btn" data-url="' + href + '">記事を埋め込む</div>' +
+            '<div class="blog-embed-btn" data-url="' + escapeHTML(href) + '" data-title="' + safeTitle + '">記事を埋め込む</div>' +
           '</div>' +
         '</div>';
     });
@@ -186,7 +189,8 @@
     document.querySelectorAll(".blog-embed-btn").forEach(function(btn) {
       btn.onclick = function() {
         var url = btn.getAttribute("data-url");
-        copyTon3Embed(url);
+        var title = btn.getAttribute("data-title");
+        copyTon3Embed(url, title);
       };
     });
   }
